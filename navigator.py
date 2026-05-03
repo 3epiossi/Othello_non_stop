@@ -1,0 +1,49 @@
+
+import pyautogui
+import time
+
+class OthelloNavigator:
+    def __init__(self, watcher):
+        self.watcher = watcher
+        pyautogui.PAUSE = 0.5 # Add a small pause between actions
+
+    def _click_relative(self, rel_x, rel_y):
+        bounds = self.watcher.get_window_bounds()
+        if not bounds:
+            print("Window not found, cannot click.")
+            return False
+        
+        abs_x = bounds["left"] + (bounds["width"] * rel_x)
+        abs_y = bounds["top"] + (bounds["height"] * rel_y)
+        
+        print(f"Clicking at ({abs_x}, {abs_y}) - Relative ({rel_x}, {rel_y})")
+        pyautogui.click(abs_x, abs_y)
+        return True
+
+    def exit_match(self):
+        print("Exiting match...")
+        # Back arrow (←) at approx x=22, y=70 in a 623x863 window
+        # Relative: (22/623, 70/863) ≈ (0.035, 0.081)
+        self._click_relative(0.035, 0.081)
+        # self._click_relative(0.035, 0.081)
+        time.sleep(1.5) # Wait for animation
+
+    def select_first_watch_game(self):
+        print("Selecting first game in list...")
+        # First entry 'Watch' button is on the right side
+        # Approx x=90%, y=19%
+        self._click_relative(0.90, 0.19)
+        time.sleep(1.0)
+
+    def tv_mode_transition(self):
+        """Execute the full transition sequence."""
+        self.exit_match()
+        # The back button directly takes us to the watch list, so just click the first game.
+        self.select_first_watch_game()
+        print("TV Mode transition complete.")
+
+if __name__ == "__main__":
+    from watcher import OthelloWatcher
+    watcher = OthelloWatcher()
+    nav = OthelloNavigator(watcher)
+    print("Navigator initialized. Coordinates may need adjustment.")
