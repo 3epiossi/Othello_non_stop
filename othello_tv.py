@@ -20,7 +20,7 @@ def main():
     
     consecutive_no_window = 0
     state_detected_time = 0
-    COOLDOWN = 10 # Seconds to wait before detecting again after a transition
+    COOLDOWN = 5 # Seconds to wait before detecting again after a transition
     
     try:
         while True:
