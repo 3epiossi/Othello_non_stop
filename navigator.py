@@ -20,20 +20,23 @@ class OthelloNavigator:
         pyautogui.click(abs_x, abs_y)
         return True
 
+    def select_app(self):
+        print("select othello quest...")
+        self._click_relative(0.05, 0.5)
+
     def exit_match(self):
         print("Exiting match...")
         # Back arrow (←) at approx x=22, y=70 in a 623x863 window
         # Relative: (22/623, 70/863) ≈ (0.035, 0.081)
         self._click_relative(0.035, 0.081)
         # self._click_relative(0.035, 0.081)
-        time.sleep(1.5) # Wait for animation
+        time.sleep(0.8) # Wait for animation
 
     def select_first_watch_game(self):
         print("Selecting first game in list...")
         # First entry 'Watch' button is on the right side
         # Approx x=90%, y=19%
         self._click_relative(0.90, 0.19)
-        time.sleep(1.0)
 
     def tv_mode_transition(self):
         """Execute the full transition sequence."""

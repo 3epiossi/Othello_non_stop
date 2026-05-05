@@ -18,33 +18,25 @@ def main():
     detector = OthelloDetector()
     navigator = OthelloNavigator(watcher)
     
-    consecutive_no_window = 0
-    state_detected_time = 0
-    COOLDOWN = 5 # Seconds to wait before detecting again after a transition
     
     try:
         while True:
             # 1. Capture screen
             img = watcher.capture_window()
             
-            if img is None:
-                consecutive_no_window += 1
-                if consecutive_no_window % 10 == 0:
-                    print("Waiting for Othello window...")
-                time.sleep(2)
-                continue
-            
-            consecutive_no_window = 0
             
             # 2. Check for end-game state
             state = detector.detect_state(img)
             
-            if state and (time.time() - state_detected_time > COOLDOWN):
+            if state:
                 print(f"!!! Match {state} detected. Transitioning to next game...")
-                state_detected_time = time.time()
                 
                 # 3. Perform transition
-                navigator.tv_mode_transition()
+                
+                navigator.select_app()
+                navigator.exit_match()
+                navigator.select_first_watch_game()
+
                 
                 print("Monitoring resumed.")
             
