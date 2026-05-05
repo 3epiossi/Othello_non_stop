@@ -7,8 +7,15 @@ from watcher import OthelloWatcher, auto_detect_and_save
 from detector import OthelloDetector
 from navigator import OthelloNavigator
 
+import argparse
+
 def main():
-    print("=== Othello Quest TV Mode Plugin ===")
+    parser = argparse.ArgumentParser(description="Othello/Go Quest TV Mode Plugin")
+    parser.add_argument('-g', '--game', choices=['othello', 'go'], default='othello',
+                        help="Specify the game type (default: othello)")
+    args = parser.parse_args()
+
+    print(f"=== {args.game.capitalize()} Quest TV Mode Plugin ===")
     print("Starting monitoring... Press Ctrl+C to stop.")
     
     # 嘗試用 AppleScript 自動更新視窗座標
@@ -16,7 +23,7 @@ def main():
 
     watcher = OthelloWatcher()
     detector = OthelloDetector()
-    navigator = OthelloNavigator(watcher)
+    navigator = OthelloNavigator(watcher, game_type=args.game)
     
     
     try:
